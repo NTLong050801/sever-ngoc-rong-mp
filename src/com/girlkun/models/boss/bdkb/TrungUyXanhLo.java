@@ -37,7 +37,7 @@ public class TrungUyXanhLo extends Boss {
     public void reward(Player plKill) {
         if (Util.isTrue(100, 100)) {
             ItemMap it = new ItemMap(this.zone, 1375, 3, this.location.x, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), plKill.id);
+                    this.location.y), plKill.id);
             Service.getInstance().dropItemMap(this.zone, it);
         }
     }

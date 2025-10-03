@@ -13,7 +13,6 @@ public class EventDAO {
         if (sk == 1) {
             currentEvent = new Event(1, "hè 2025","Sự kiện có nhiều phần quà thú vị.","2142,2143,2144,2145",2146,2147,3100);
         }
-        
         else {
             currentEvent = null; // hoặc tạo các event khác cho sk khác
         }

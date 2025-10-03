@@ -428,6 +428,12 @@ public class UseItem {
                         case 2006:
                             Input.gI().createFormChangeNameByItem(pl);
                             break;
+                        case 890:
+                            usebanhgaquay(pl, item);
+                            break;
+                        case 891:
+                            usebanhthapcam(pl, item);
+                            break;
                         case 1496: {
                             if (InventoryServiceNew.gI().getCountEmptyBag(pl) == 0) {
                                 Service.gI().sendThongBao(pl, "Hành trang không đủ chỗ trống");
@@ -1452,7 +1458,7 @@ public class UseItem {
                 Service.gI().sendThongBao(pl, "Nhận được x1" + " " + it.template.name );
             icon[1] = it.template.iconID;
             }
-            else if (tile < 875){
+            else if (tile < 873){
                 short idIT = 0;
                 if (Util.isTrue(1, 3)) {idIT = 2148;} else if (Util.isTrue(1,2)){idIT = (short) (2039 + pl.gender);} else {idIT = (short) (2033 + pl.gender);}
                 Item it = ItemService.gI().createNewItem(idIT);
@@ -1814,6 +1820,174 @@ public class UseItem {
         } 
     }
 
+    private void usebanhgaquay(Player pl, Item item) {
+    short[] icon = new short[2];
+    icon[0] = item.template.iconID;
+
+    if (InventoryServiceNew.gI().getCountEmptyBag(pl) > 0) {
+        int tile = Util.nextInt(0, 1000); // 0 - 999
+        int sl = 0;
+
+        if (tile < 400) { // 40%
+            // random 1 trong 3 id (14, 15, 16)
+            int[] listId = {14, 15, 16};
+            short id = (short) listId[Util.nextInt(listId.length)];
+            sl = Util.nextInt(1, 5); // số lượng 1-4
+            Item it = ItemService.gI().createNewItem(id);
+            it.quantity = sl;
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được x" + sl + " " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 720) { // +32% = 72%
+            int randRuby = Util.nextInt(10000, 100000);
+            pl.inventory.ruby += randRuby;
+            Service.gI().sendThongBao(pl, "Nhận được " + randRuby + " ruby.");
+            icon[1] = 7743; // icon ruby (check lại ID cho đúng server bạn)
+
+        } else if (tile < 740) { // +2% = 74%
+            Item it = ItemService.gI().createNewItem((short) 1004);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được x1 " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 990) { // +25% = 99%
+            Item it = ItemService.gI().createNewItem((short) 457); // vàng
+int rand = Util.nextInt(0, 100); // 0 - 99
+if (rand < 10) { 
+    sl = 1000; // 10% ra 1000 vàng
+} else {
+    // 90% còn lại thì random 10 hoặc 50
+    int[] goldAmount = {10, 50};
+    sl = goldAmount[Util.nextInt(goldAmount.length)];
+}
+it.quantity = sl;
+InventoryServiceNew.gI().addItemBag(pl, it);
+Service.gI().sendThongBao(pl, "Nhận được x" + sl + " " + it.template.name);
+icon[1] = it.template.iconID;
+
+// Nếu ra 1000 vàng thì thông báo toàn server
+if (sl == 1000) {
+    ServerNotify.gI().notify(pl.name + " đã may mắn nhận được x1000 " + it.template.name + "!");
+}
+        } else { // còn lại 1%
+            Item it = ItemService.gI().createNewItem((short) 891);
+            sl =  Util.nextInt(3);
+            it.quantity = sl;
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Bạn đã rất may mắn nhận được " + it.template.name + "!");
+            ServerNotify.gI().notify(pl.name + " đã mở bánh Trung Thu và nhận được x " + it.quantity + it.template.name);
+            icon[1] = it.template.iconID;
+        }
+
+        // Trừ item gốc
+        InventoryServiceNew.gI().subQuantityItemsBag(pl, item, 1);
+        InventoryServiceNew.gI().sendItemBags(pl);
+
+        // Hiệu ứng mở
+        CombineServiceNew.gI().sendEffectOpenItem(pl, icon[0], icon[1]);
+
+    } else {
+        Service.gI().sendThongBao(pl, "Hành trang đã đầy");
+    }
+}
+    private void usebanhthapcam(Player pl, Item item) {
+    short[] icon = new short[2];
+    icon[0] = item.template.iconID;
+    int sl = 0;
+
+    if (InventoryServiceNew.gI().getCountEmptyBag(pl) > 0) {
+        int tile = Util.nextInt(0, 1000); // 0 - 999
+
+        if (tile < 300) { // 30% thỏi vàng
+            Item it = ItemService.gI().createNewItem((short) 457); // vàng
+            int rand = Util.nextInt(0, 100);
+            if (rand < 10) { // 10% trong 30% => 3% tổng
+                sl = 2000;
+            } else {
+                int[] arr = {50, 500};
+                sl = arr[Util.nextInt(arr.length)];
+            }
+            it.quantity = sl;
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được x" + sl + " " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 500) { // 20% tờ 10k
+            Item it = ItemService.gI().createNewItem((short) 1004);
+            int rand = Util.nextInt(0, 100);
+            if (rand < 5) { // 10% trong 20% => 2% tổng
+                sl = 50;
+            } else {
+                int[] arr = {2, 10};
+                sl = arr[Util.nextInt(arr.length)];
+            }
+            it.quantity = sl;
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được x" + sl + " " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 630) { // 13% rương tím
+            Item it = ItemService.gI().createNewItem((short) 2148 );
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 750) { // 12% rương đỏ
+            Item it = ItemService.gI().createNewItem((short) 2149);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 850) { // 10% thánh ngọc theo giới tính
+            int nrtb = Util.nextInt(2091, 2093);
+            Item it = ItemService.gI().createNewItem((short) nrtb);
+            sl = Util.nextInt(1,3);
+            it.quantity = sl;
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được x" + sl + " " + it.template.name );
+            icon[1] = it.template.iconID;
+         } else if (tile < 930) { // 10% thánh ngọc theo giới tính
+            short idNgoc = (short) (2039 + pl.gender);
+            Item it = ItemService.gI().createNewItem(idNgoc);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được " + it.template.name);
+            icon[1] = it.template.iconID;
+        } else if (tile < 975) { // 10% rương hoàng kim
+            int[] ids = {2033, 2034, 2035};
+            short id = (short) ids[Util.nextInt(ids.length)];
+            Item it = ItemService.gI().createNewItem(id);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Nhận được " + it.template.name);
+            icon[1] = it.template.iconID;
+
+        } else if (tile < 980) { // 3% rương hoàng kim vip
+            int[] ids = {2036, 2037, 2038};
+            short id = (short) ids[Util.nextInt(ids.length)];
+            Item it = ItemService.gI().createNewItem(id);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Bạn đã rất may mắn nhận được " + it.template.name);
+            ServerNotify.gI().notify(pl.name + " đã may mắn nhận được " + it.template.name + " từ bánh Trung Thu!");
+            icon[1] = it.template.iconID;
+
+        } else { // còn lại 2% thánh ngọc huyền bí
+            Item it = ItemService.gI().createNewItem((short) 2042);
+            InventoryServiceNew.gI().addItemBag(pl, it);
+            Service.gI().sendThongBao(pl, "Bạn đã rất may mắn nhận được " + it.template.name);
+            ServerNotify.gI().notify(pl.name + " đã nhận được " + it.template.name + " từ bánh Trung Thu!");
+            icon[1] = it.template.iconID;
+        }
+        // Trừ item mở
+        InventoryServiceNew.gI().subQuantityItemsBag(pl, item, 1);
+        InventoryServiceNew.gI().sendItemBags(pl);
+
+        // Hiệu ứng mở
+        CombineServiceNew.gI().sendEffectOpenItem(pl, icon[0], icon[1]);
+
+    } else {
+        Service.gI().sendThongBao(pl, "Hành trang đã đầy");
+    }
+}
     
     
     private void useItemQuaDua(Player pl, Item item) {

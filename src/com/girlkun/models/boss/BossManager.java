@@ -59,7 +59,17 @@ import com.girlkun.models.boss.list_boss.New.*;
 import com.girlkun.models.boss.list_boss.Broly.*;
 import com.girlkun.models.map.Zone;
 import com.girlkun.consts.ConstPlayer;
+import com.girlkun.event.Event;
 import com.girlkun.models.boss.list_boss.BossEvent.ThangBe;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi1;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi1_2;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi1_3;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi2;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi2_2;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi2_3;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi3;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi3_2;
+import com.girlkun.models.boss.list_boss.sukientrungthu.khi3_3;
 import com.girlkun.models.item.Item;
 import com.girlkun.models.player.Player;
 import com.girlkun.models.skill.Skill;
@@ -197,23 +207,57 @@ public class BossManager {
 //            BossType.ThangBe2,
             BossType.TestDame,
             };
-            for (int i = 0; i < bossTypes.length; i++) {
-                switch (bossTypes[i]) {
-                    case BossType.XEN_CON_1:
-                        for (int j = 0; j < 5; j++) {
-                            createBoss(bossTypes[i]);
-                            Thread.sleep(1000);
-                        }
-                        break;
-                    default:
-                        createBoss(bossTypes[i]);
-                        Thread.sleep(1000);
-                        break;
+//            for (int i = 0; i < bossTypes.length; i++) {
+//                switch (bossTypes[i]) {
+//                    case BossType.XEN_CON_1:
+//                        for (int j = 0; j < 5; j++) {
+//                            createBoss(bossTypes[i]);
+//                            Thread.sleep(1000);
+//                        }
+//                        break;
+//                    default:
+//                        createBoss(bossTypes[i]);
+//                        Thread.sleep(1000);
+//                        break;
+//                }
+//            }
+//            this.loadedBoss = true;
+//        } catch (InterruptedException e) {
+//        }
+        for (int bossType : bossTypes) {
+            if (bossType == BossType.XEN_CON_1) {
+                for (int j = 0; j < 5; j++) {
+                    createBoss(bossType);
+                    Thread.sleep(1000);
                 }
+            } else {
+                createBoss(bossType);
+                Thread.sleep(1000);
             }
-            this.loadedBoss = true;
-        } catch (InterruptedException e) {
         }
+
+        // Boss Trung Thu
+        if (Event.isEvent_TrungThu) {
+            int[] trungThuBoss = {
+                BossType.khi1,
+                BossType.khi1_2,
+                BossType.khi1_3,
+                BossType.khi2,
+                BossType.khi2_2,
+                BossType.khi2_3,
+                BossType.khi3,
+                BossType.khi3_2,
+                BossType.khi3_3,
+            };
+            for (int bossType : trungThuBoss) {
+                createBoss(bossType);
+                Thread.sleep(1000);
+            }
+        }
+        this.loadedBoss = true;
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
     }
 
     
@@ -450,6 +494,24 @@ public class BossManager {
 //                    return new ThangBe();   
                 case BossID.TestDame:
                     return new TestDame();
+                case BossID.khi1:
+                    return new khi1();
+                case BossID.khi1_2:
+                    return new khi1_2();
+                case BossID.khi1_3:
+                    return new khi1_3();
+                case BossID.khi2:
+                    return new khi2();
+                case BossID.khi2_2:
+                    return new khi2_2();
+                case BossID.khi2_3:
+                    return new khi2_3();
+                case BossID.khi3:
+                    return new khi3();
+                case BossID.khi3_2:
+                    return new khi3_2();
+                case BossID.khi3_3:
+                    return new khi3_3();
                 default:
                     return null;
             }

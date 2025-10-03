@@ -597,6 +597,24 @@ public class NPoint {
             if (player.lastTimeTitle12 > 0 && player.nhanqua == 3) {
                  this.hpMax += ((long) this.hpChuan * 15 / 100);
             }
+        if (player.gender == 2  && !player.isBoss) {
+            this.hpMax += this.hpMax *20/100;
+            if(this.hpMax >= 1000000) {
+                this.hpMax += this.hpMax*10/100;
+            }
+            if(this.hpMax >= 10000000) {
+                this.hpMax += this.hpMax*10/100;
+            }
+            if(this.hpMax >= 50000000) {
+                this.hpMax += this.hpMax*10/100;
+            }
+            if(this.hpMax >= 100000000) {
+                this.hpMax += this.hpMax*10/100;
+            }
+            if(this.hpMax >= 500000000) {
+                this.hpMax += this.hpMax*10/100;
+            }
+        }
         //khỉ
         if (this.player.effectSkill.isMonkey) {
             if (!this.player.isPet || (this.player.isPet
@@ -829,6 +847,25 @@ public class NPoint {
             if (player.lastTimeTitle12 > 0 && player.nhanqua == 3) {
                  this.mpMax += ((long) this.mpChuan * 15 / 100);
             }
+          
+        if (player.gender == 1) {
+            this.mpMax += this.mpMax *20/100;
+            if(this.mpMax >= 1000000) {
+                this.mpMax += this.mpMax*10/100;
+            }
+            if(this.mpMax >= 10000000) {
+                this.mpMax += this.mpMax*10/100;
+            }
+            if(this.mpMax >= 50000000) {
+                this.mpMax += this.mpMax*10/100;
+            }
+            if(this.mpMax >= 100000000) {
+                this.mpMax += this.mpMax*10/100;
+            }
+            if(this.mpMax >= 500000000) {
+                this.mpMax += this.mpMax*10/100;
+            }
+        }
         //pet mabư
         if (this.player.isPet && ((Pet) this.player).typePet == 1
                 && ((Pet) this.player).master.fusion.typeFusion == ConstPlayer.HOP_THE_PORATA) {
@@ -1010,9 +1047,9 @@ public class NPoint {
         if (this.player.setClothes.sieuvip == 5) {
             this.dame += ((long) this.dame * 50 / 100);
         }
-     
-        
-   
+        if (player.gender == 0) {
+            this.dame += this.dame*10/100; 
+        }
 
         //pet mabư
         if (player.lastTimeTitle1 > 0) {
@@ -1526,7 +1563,7 @@ public class NPoint {
         if (power < getPowerLimit()) {
          tiemNangGoc = tiemNang ;
             for (Integer tl : this.tlTNSM) {
-                tiemNang += ((long) tiemNangGoc * tl / 100);
+                tiemNang += ((long) tiemNang * tl / 100);
             }
             if (this.player.isPet){
             for (Integer tl : ((Pet) player).master.nPoint.tlTNSMDT) {

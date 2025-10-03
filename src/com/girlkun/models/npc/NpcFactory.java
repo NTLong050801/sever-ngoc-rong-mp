@@ -76,6 +76,7 @@ import com.girlkun.event.Event;
 import com.girlkun.event.EventDAO;
 import com.girlkun.models.pariry.PariryServices;
 import com.girlkun.models.pariry.pariryManager;
+import com.girlkun.server.ServerNotify;
 //import com.girlkun.models.player.Archivement;
 import java.io.DataOutputStream;
 import java.util.Random;
@@ -4695,6 +4696,239 @@ Service.gI().sendThongBao(player, "Bạn đã đổi thành công " + ItemSK2.te
         }
     }
 };}
+   private static Npc sukien(int mapId, int status, int cx, int cy, int tempId, int avartar) {
+    return new Npc(mapId, status, cx, cy, tempId, avartar) {
+        @Override
+        public void openBaseMenu(Player player) {
+            if (!canOpenNpc(player)) return;
+            // Nếu không có sự kiện nào
+            if (Event.isNoEventActive()) {
+                this.createOtherMenu(player, ConstNpc.IGNORE_MENU,
+                    "Hiện tại không có sự kiện nào đang diễn ra.", "Đóng");
+                return;
+            }
+            // Nếu có sự kiện Trung Thu
+            if (Event.isEvent_TrungThu) {
+                this.createOtherMenu(player, ConstNpc.BASE_MENU,
+                    "🎉 Sự kiện Trung Thu đang diễn ra!\nBạn muốn làm gì?",
+                    "Làm bánh",
+                    "Đổi carrot",
+                    "Hướng dẫn",
+                    "Đóng");
+            }
+        }
+
+        @Override
+        public void confirmMenu(Player player, int select) {
+            if (!canOpenNpc(player)) return;
+
+            // Không có sự kiện thì return
+            if (Event.isNoEventActive()) {
+                this.createOtherMenu(player, ConstNpc.IGNORE_MENU,
+                    "Hiện tại không có sự kiện nào!", "Đóng");
+                return;
+            }
+
+            // Trung Thu
+            if (Event.isEvent_TrungThu && player.iDMark.getIndexMenu() == ConstNpc.BASE_MENU) {
+                switch (select) {
+                     case 0: // Làm bánh
+                      player.iDMark.setIndexMenu(3101);   
+                      this.createOtherMenu(player, 3101,
+                    "Bạn muốn làm loại bánh nào?",
+                    "Bánh Trung Thu Gà Quay",
+                    "Bánh Trung Thu Thập Cẩm ",
+                      "Huỷ");
+                    break;
+                    case 1: // Đổi carrot
+                     if (InventoryServiceNew.gI().findItemBag(player, 462) == null || 
+                    InventoryServiceNew.gI().findItemBag(player, 462).quantity < 999) {
+                     Service.gI().sendThongBao(player, "Bạn cần ít nhất 999 carrot để đổi!");
+        return;
+    }
+
+    this.createOtherMenu(player, 3102,
+        "Bạn muốn đổi gì bằng 999 carrot?\n\n" ,
+        " Cải trang (random)\n",
+        " Vật phẩm bay (random)\n" ,
+        " Lồng đèn (random)\n" ,
+        " Huỷ");
+    break;
+                   case 2: // Hướng dẫn
+    this.createOtherMenu(player, 3103,
+    "Hướng dẫn sự kiện Trung Thu:\n\n" +
+    "- Săn boss Khỉ: rơi vật phẩm quý và Cà rốt.\n" +
+    "- Cà rốt đổi cải trang (có tỉ lệ vĩnh viễn).\n" +
+    "- Dùng nguyên liệu làm bánh Trung Thu.\n\n" +
+    "Bánh Gà Quay: Gà quay x99, Bột mì x99, Đậu xanh x99, 10 Thỏi vàng.\n\n" +
+    "Bánh Thập Cẩm: Gà quay x99, Bột mì x99, Đậu xanh x99, Trứng muối x20, 4 tờ 10k VND.",
+    "Đóng");
+    break;
+                    case 3: // Đóng
+                        break;
+                } 
+            } else if (player.iDMark.getIndexMenu() == 3101) {
+    switch (select) {
+        case 0: { // Làm Bánh Trung Thu Gà Quay
+            int need = 99;
+            Item gaQuay = InventoryServiceNew.gI().findItemBag(player, 887); // Gà quay
+            Item botMi = InventoryServiceNew.gI().findItemBag(player, 888); // Bột mì
+            Item dauXanh = InventoryServiceNew.gI().findItemBag(player, 889); // Đậu xanh
+            Item thoivang = InventoryServiceNew.gI().findItemBag(player, 457); // Thỏi vàng
+
+            if (gaQuay == null || gaQuay.quantity < need
+                    || botMi == null || botMi.quantity < need
+                    || dauXanh == null || dauXanh.quantity < need) {
+                Service.gI().sendThongBao(player, "Bạn cần đủ x" + need + " Gà quay, Bột mì và Đậu xanh.");
+                return;
+            }
+            if (thoivang == null || thoivang.quantity < 10) {
+                Service.gI().sendThongBao(player, "Bạn cần 10 thỏi vàng để làm bánh!");
+                return;
+            }
+            if (InventoryServiceNew.gI().getCountEmptyBag(player) < 1) {
+                Service.gI().sendThongBao(player, "Túi đồ đã đầy!");
+                return;
+            }
+
+            // Trừ nguyên liệu
+            InventoryServiceNew.gI().subQuantityItemsBag(player, gaQuay, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, botMi, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, dauXanh, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 10);
+            // Thêm bánh
+            Item banhGaQuay = ItemService.gI().createNewItem((short) 890);
+            InventoryServiceNew.gI().addItemBag(player, banhGaQuay);
+            InventoryServiceNew.gI().sendItemBags(player);
+            Service.gI().sendThongBao(player, "Bạn đã làm thành công 1 Bánh Trung Thu Gà Quay!");
+            break;
+        }
+        case 1: { // Làm Bánh Trung Thu Thập Cẩm
+            int need = 99;
+            int needTrung = 20;
+            Item gaQuay = InventoryServiceNew.gI().findItemBag(player, 887); // Gà quay
+            Item botMi = InventoryServiceNew.gI().findItemBag(player, 888); // Bột mì
+            Item dauXanh = InventoryServiceNew.gI().findItemBag(player, 889); // Đậu xanh
+            Item trungMuoi = InventoryServiceNew.gI().findItemBag(player, 886); // Trứng muối
+            Item tien = InventoryServiceNew.gI().findItemBag(player, 1004); // Tờ 10k
+
+            if (gaQuay == null || gaQuay.quantity < need
+                    || botMi == null || botMi.quantity < need
+                    || dauXanh == null || dauXanh.quantity < need
+                    || trungMuoi == null || trungMuoi.quantity < needTrung) {
+                Service.gI().sendThongBao(player, "Bạn cần đủ x99 Gà quay, Bột mì, Đậu xanh và x20 Trứng muối.");
+                return;
+            }
+            if (tien == null || tien.quantity < 4) {
+                Service.gI().sendThongBao(player, "Bạn cần 4 tờ 10k VND để làm bánh!");
+                return;
+            }
+            if (InventoryServiceNew.gI().getCountEmptyBag(player) < 1) {
+                Service.gI().sendThongBao(player, "Túi đồ đã đầy!");
+                return;
+            }
+            // Trừ nguyên liệu
+            InventoryServiceNew.gI().subQuantityItemsBag(player, gaQuay, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, botMi, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, dauXanh, need);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, trungMuoi, needTrung);
+            InventoryServiceNew.gI().subQuantityItemsBag(player, tien, 4);
+            // Thêm bánh
+            Item banhThapCam = ItemService.gI().createNewItem((short) 891);
+            InventoryServiceNew.gI().addItemBag(player, banhThapCam);
+            InventoryServiceNew.gI().sendItemBags(player);
+            Service.gI().sendThongBao(player, "Bạn đã làm thành công 1 Bánh Trung Thu Thập Cẩm!");
+            break;
+        }
+    }} else if (player.iDMark.getIndexMenu() == 3102) {
+    Item carrot = InventoryServiceNew.gI().findItemBag(player, 462);
+    if (carrot == null || carrot.quantity < 999) {
+        Service.gI().sendThongBao(player, "Bạn không đủ carrot để đổi!");
+        return;
+    }
+
+    switch(select) {
+      case 0: // Cải trang
+    int[] listCaiTrang = {463, 464 /* + các ID khác */};
+    int idCaiTrang = listCaiTrang[Util.nextInt(listCaiTrang.length)];
+    InventoryServiceNew.gI().subQuantityItemsBag(player, carrot, 999);
+
+    Item itemCaiTrang = ItemService.gI().createNewItem((short) idCaiTrang);
+
+    // Thêm option (ID và random value tuỳ chỉnh)
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(49, Util.nextInt(35, 55)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(77, Util.nextInt(40, 65)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(103, Util.nextInt(40, 65)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(0, Util.nextInt(1000, 10000)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(2, Util.nextInt(5, 50)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(5, Util.nextInt(5, 50)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(14, Util.nextInt(10, 40)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(117, Util.nextInt(10, 40)));
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(79, Util.nextInt(10, 40)));
+    if (Util.isTrue(99, 100)){
+    itemCaiTrang.itemOptions.add(new Item.ItemOption(93, Util.nextInt(1, 15)));
+    } else {
+        ServerNotify.gI().notify(player.name + " đã nhận được "  + itemCaiTrang.template.name + " vĩnh viễn!");  
+    }
+    InventoryServiceNew.gI().addItemBag(player, itemCaiTrang);
+    InventoryServiceNew.gI().sendItemBags(player);
+    Service.gI().sendThongBao(player, "Bạn nhận được " + itemCaiTrang.template.name + "!");
+    break;
+
+case 1: // Vật phẩm bay
+    int[] listVatPhamBay = {733, 734};
+    int idBay = listVatPhamBay[Util.nextInt(listVatPhamBay.length)];
+    InventoryServiceNew.gI().subQuantityItemsBag(player, carrot, 999);
+
+    Item itemBay = ItemService.gI().createNewItem((short) idBay);
+    // Thêm option
+    itemBay.itemOptions.add(new Item.ItemOption(49, Util.nextInt(15, 35)));
+    itemBay.itemOptions.add(new Item.ItemOption(77, Util.nextInt(20, 45)));
+    itemBay.itemOptions.add(new Item.ItemOption(103, Util.nextInt(20, 45)));
+    itemBay.itemOptions.add(new Item.ItemOption(50, Util.nextInt(50, 150)));
+    itemBay.itemOptions.add(new Item.ItemOption(101, Util.nextInt(20, 150)));
+    itemBay.itemOptions.add(new Item.ItemOption(79, Util.nextInt(10, 30)));
+    itemBay.itemOptions.add(new Item.ItemOption(85, 1));
+    if (Util.isTrue(99, 100)){
+    itemBay.itemOptions.add(new Item.ItemOption(93, Util.nextInt(1, 15)));
+    } else {
+        ServerNotify.gI().notify(player.name + " đã nhận được "  + itemBay.template.name + " vĩnh viễn!");  
+    }
+    InventoryServiceNew.gI().addItemBag(player, itemBay);
+    InventoryServiceNew.gI().sendItemBags(player);
+    Service.gI().sendThongBao(player, "Bạn nhận được " + itemBay.template.name + "!");
+    break;
+
+case 2: // Lồng đèn
+    int[] listLongDen = {467,468,469,470,471};
+    int idLongDen = listLongDen[Util.nextInt(listLongDen.length)];
+    InventoryServiceNew.gI().subQuantityItemsBag(player, carrot, 999);
+
+    Item itemLongDen = ItemService.gI().createNewItem((short) idLongDen);
+    // Thêm 5 option
+    itemLongDen.itemOptions.add(new Item.ItemOption(49, Util.nextInt(10, 30)));
+    itemLongDen.itemOptions.add(new Item.ItemOption(77, Util.nextInt(20, 45)));
+    itemLongDen.itemOptions.add(new Item.ItemOption(103, Util.nextInt(20, 45)));
+    itemLongDen.itemOptions.add(new Item.ItemOption(14, Util.nextInt(5, 20)));
+    itemLongDen.itemOptions.add(new Item.ItemOption(2, Util.nextInt(2, 50)));
+    itemLongDen.itemOptions.add(new Item.ItemOption(0, Util.nextInt(200, 5000)));
+    if (Util.isTrue(99, 100)){
+    itemLongDen.itemOptions.add(new Item.ItemOption(93, Util.nextInt(1, 15)));
+    } else {
+        ServerNotify.gI().notify(player.name + " đã nhận được "  + itemLongDen.template.name + " vĩnh viễn!");  
+    }
+    InventoryServiceNew.gI().addItemBag(player, itemLongDen);
+    InventoryServiceNew.gI().sendItemBags(player);
+    Service.gI().sendThongBao(player, "Bạn nhận được " + itemLongDen.template.name + "!");
+    break;
+        case 3: // Huỷ
+            break;
+    }
+}
+        }
+    };
+}
+
     
     public static Npc createNPC(int mapId, int status, int cx, int cy, int tempId) {
         int avatar = Manager.NPC_TEMPLATES.get(tempId).avatar;
@@ -4844,6 +5078,8 @@ Service.gI().sendThongBao(player, "Bạn đã đổi thành công " + ItemSK2.te
                     return tosukaio(mapId, status, cx, cy, tempId, avatar);
                 case ConstNpc.EVENT:
                     return events(mapId, status, cx, cy, tempId, avatar);
+                case ConstNpc.TRUNG_THU:
+                    return sukien(mapId, status, cx, cy, tempId, avatar);
                 default:
                     return new Npc(mapId, status, cx, cy, tempId, avatar) {
                         @Override

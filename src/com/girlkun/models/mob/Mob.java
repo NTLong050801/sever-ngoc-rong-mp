@@ -346,9 +346,7 @@ public boolean isSieuQuai() {
         if (!player.isPet&&!player.isNewPet) {
             if (player.charms.tdThuHut > System.currentTimeMillis()) {
                 for (ItemMap item : items) {
-                    if (item.itemTemplate.id != 861 && item.itemTemplate.id != 457) {
                         ItemMapService.gI().pickItem(player, item.itemMapId, true);
-                    }
                 }
             }
         } else {
@@ -389,7 +387,13 @@ public boolean isSieuQuai() {
         MobReward mobReward = Manager.MOB_REWARDS.get(this.tempId);
         if (mobReward == null) {
             return list;
-        }final Calendar rightNow = Calendar.getInstance();
+        }
+        // tỉ lệ rơi đồ 
+         int dropRateModifier = 1;
+         if (player.setClothes.setGohan >= 5) {
+             dropRateModifier *= 3;
+         }
+        final Calendar rightNow = Calendar.getInstance();
         int hour = rightNow.get(11);
         List<ItemMobReward> items = mobReward.getItemReward();
         List<ItemMobReward> golds = mobReward.getGoldReward();
@@ -412,99 +416,107 @@ public boolean isSieuQuai() {
                 list.add(itemMap);
             }
         }
-        
+
         //nghe nghiep
         
-        if (player.nPoint.nghenghiep != 0 && Util.isTrue(1, 300)) {
+        if (player.nPoint.nghenghiep != 0 && Util.isTrue(1 * dropRateModifier, 300)) {
             int sl = (player.nPoint.nghenghiep -1)/3 +2;
     int[] itemIds = {2115, 2116, 2117, 2118, 2119};
 int randomIndex = Util.nextInt(0, itemIds.length -1);
 int randomItemId = itemIds[randomIndex];
     list.add(new ItemMap(zone, randomItemId, sl, x, player.location.y, player.id));
 }
-        if (player.nPoint.isAccJr() && Util.isTrue(1, 500) && (this.zone.map.mapId == 0 || this.zone.map.mapId == 7 || this.zone.map.mapId == 14)) {
+        if (player.nPoint.isAccJr() && Util.isTrue(1 * dropRateModifier, 500) && (this.zone.map.mapId == 0 || this.zone.map.mapId == 7 || this.zone.map.mapId == 14)) {
     list.add(new ItemMap(zone, 1226, 1, x, player.location.y, player.id));
 }  
          //event
    Event event = EventDAO.getCurrentEvent();
 if (event != null && this.zone.map.mapId > 84) {
     List<Integer> eventItemIds = EventDAO.getItemDropList();
-    eventItemIds.stream().filter((itemId) -> (Util.isTrue(1,100))).map((itemId) -> new ItemMap(this.zone, itemId, 1, x, yEnd, player.id)).forEachOrdered((eventItem) -> {
+    eventItemIds.stream().filter((itemId) -> (Util.isTrue(1 ,100))).map((itemId) -> new ItemMap(this.zone, itemId, 1, x, yEnd, player.id)).forEachOrdered((eventItem) -> {
     // 50% xác suất rơi item
                 list.add(eventItem);
             });
 }
-        
-        if (player.itemTime.isUseMayDo && Util.isTrue(10, 100) && this.tempId > 57 && this.tempId < 66) {
+        int droprateEvent = 100 * dropRateModifier;
+        if(Event.isEvent_TrungThu) {
+        if (Util.isTrue(droprateEvent , 1000))  {
+            list.add(new ItemMap(zone, Util.nextInt(887, 889), 1, x, player.location.y, player.id));
+            if (Util.isTrue(1,4)) {
+            list.add(new ItemMap(zone, 886, 1, x, player.location.y, player.id));
+            }
+        }  
+        }       
+        if (player.itemTime.isUseMayDo && Util.isTrue(10 * dropRateModifier, 100) && this.tempId > 57 && this.tempId < 66) {
             list.add(new ItemMap(zone, 380, 1, x, player.location.y, player.id));
         }
-        if (player.cFlag>=1 && Util.isTrue(100, 100) && this.zone.map.mapId>=79 && this.zone.map.mapId<=83 && hour!=1 && hour!=3 && hour!=5 && hour!=7 && hour!=11 && hour!=13 && hour!=15 && hour!=17 && hour!=19 && hour!=21 && hour!=23) {    //up bí kíp
+        if (player.cFlag>=1 && Util.isTrue(10 * dropRateModifier, 100) && this.zone.map.mapId>=79 && this.zone.map.mapId<=83 && hour!=1 && hour!=3 && hour!=5 && hour!=7 && hour!=11 && hour!=13 && hour!=15 && hour!=17 && hour!=19 && hour!=21 && hour!=23) {    //up bí kíp
             list.add(new ItemMap(zone, 579, 1, x, player.location.y, player.id));// cai nay sua sau nha
-        }        if (Util.isTrue(20, 100) && this.tempId != 0) {
+        }        if (Util.isTrue(20 * dropRateModifier, 100) && this.tempId != 0) {
             list.add(new ItemMap(zone, 225, 1, x, player.location.y, player.id));// cai nay sua sau nha
         }
-        if (Util.isTrue(1, 80) && this.tempId != 0) {
+        if (Util.isTrue(1 * dropRateModifier, 80) && this.tempId != 0) {
             list.add(new ItemMap(zone, 1720, Util.nextInt(1, 8), x, player.location.y, player.id));// cai nay sua sau nha
         }
         
-         if (Util.isTrue(1, 500) && player.nPoint.power >= 5000000000L) {
-             list.add(new ItemMap(zone, 457, Util.nextInt(5, 40), x, player.location.y, player.id));// cai nay sua sau nha
+         if (Util.isTrue(1* dropRateModifier, 500) && player.nPoint.power >= 5000000000L) {
+             list.add(new ItemMap(zone, 457, Util.nextInt(1, 30), x, player.location.y, player.id));// cai nay sua sau nha
         }
-             if (Util.isTrue(1, 1000) && Util.isTrue(1,20)){
+             if (Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1,20)){
             list.add(new ItemMap(zone, 1004, 1, x, player.location.y, player.id));// cai nay sua sau nha
          }
-        if (Util.isTrue(5, 100) && player.setClothes.setDTL == 5 && MapService.gI().isMapCold(this.zone.map)) {
+        if (Util.isTrue(5 * dropRateModifier, 100) && player.setClothes.setDTL == 5 && MapService.gI().isMapCold(this.zone.map)) {
             list.add(new ItemMap(zone, Manager.thucan[randomVp3], 1, this.location.x, this.location.y, player.id));
         }
-        if (Util.isTrue(1, 600) && player.setClothes.setDTS == 5 && this.zone.map.mapId == 174) {
+        if (Util.isTrue(1 * dropRateModifier, 600) && player.setClothes.setDTS == 5 && this.zone.map.mapId == 174) {
             list.add(new ItemMap(zone, Manager.manhts1[randomVp2], 1, this.location.x, this.location.y, player.id));
         }
-        if (Util.isTrue(1, 1000) && player.setClothes.setDTS == 5 && this.zone.map.mapId == 174) {
+        if (Util.isTrue(1 * dropRateModifier, 1000) && player.setClothes.setDTS == 5 && this.zone.map.mapId == 174) {
             list.add(new ItemMap(zone, Manager.manhts2[randomVp0], 1, this.location.x, this.location.y, player.id));
         }
-        if (Util.isTrue(1, 2000) && player.setClothes.setDHK == 5 && this.zone.map.mapId == 174) {
+        if (Util.isTrue(1 * dropRateModifier, 2000) && player.setClothes.setDHK == 5 && this.zone.map.mapId == 174) {
             list.add(new ItemMap(zone, Manager.manhts3[randomVp4], 1, this.location.x, this.location.y, player.id));
         }
-        if (Util.isTrue(10, 100) && this.zone.map.mapId == 155 && player.setClothes.setDHD == 5) {
+        if (Util.isTrue(10 * dropRateModifier, 100) && this.zone.map.mapId == 155 && player.setClothes.setDHD == 5) {
             list.add(new ItemMap(zone, Manager.manhts[randomVp1], 1, this.location.x, this.location.y, player.id));
         }if (this.tempId>0 && this.zone.map.mapId>=122 && this.zone.map.mapId<=124){
-        if (Util.isTrue(5, 100)) {    //mvc2
+        if (Util.isTrue(5 * dropRateModifier, 100)) {    //mvc2
             list.add(new ItemMap(zone, 542, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=122 && this.zone.map.mapId<=124){
-        if (Util.isTrue(10, 100)) {    //mvc2
+        if (Util.isTrue(10 * dropRateModifier, 100)) {    //mvc2
             list.add(new ItemMap(zone, 543, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA2){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2030, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA3){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2030, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA4){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2030, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA5){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2030, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA2){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2134, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA3){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2135, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159 && player.fusion.typeFusion==ConstPlayer.HOP_THE_PORATA4){
-        if (Util.isTrue(50, 100)) {    //hop the btc2 ms farm dc btc3
+        if (Util.isTrue(50 * dropRateModifier, 100)) {    //hop the btc2 ms farm dc btc3
             list.add(new ItemMap(zone, 2136, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159){
-        if (Util.isTrue(30, 100)) {    //mvc2
+        if (Util.isTrue(30 * dropRateModifier, 100)) {    //mvc2
             list.add(new ItemMap(zone, 933, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159){
-        if (Util.isTrue(30, 100)) {    //mhbt
+        if (Util.isTrue(30 * dropRateModifier, 100)) {    //mhbt
             list.add(new ItemMap(zone, 934, 1, x, player.location.y, player.id));}}
         if (this.tempId>0 && this.zone.map.mapId>=156 && this.zone.map.mapId<=159){
-        if (Util.isTrue(10, 100)) {    //đá xanh lam
+        if (Util.isTrue(10 * dropRateModifier, 100)) {    //đá xanh lam
             list.add(new ItemMap(zone, 935, 1, x, player.location.y, player.id));}}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (0));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(213, 1));
@@ -515,7 +527,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (0));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(214, 1));
@@ -526,7 +538,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (6));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(6, 30));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(213, 1));
@@ -537,7 +549,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (6));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(6, 30));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(214, 1));
@@ -548,7 +560,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (21));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 4));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(213, 1));
@@ -559,7 +571,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (21));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 4));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(214, 1));
@@ -570,7 +582,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (27));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,10));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(213, 1));
@@ -581,7 +593,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (27));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,10));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(214, 1));
@@ -592,7 +604,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(213, 1));
@@ -603,7 +615,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 0) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(214, 1));
@@ -614,7 +626,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(216, 1));
@@ -625,7 +637,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(215, 1));
@@ -647,7 +659,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (7));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(6, 20));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(215, 1));
@@ -658,7 +670,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (22));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 3));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(216, 1));
@@ -669,7 +681,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (22));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 3));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(215, 1));
@@ -680,7 +692,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (28));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,15));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(216, 1));
@@ -691,7 +703,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (28));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,15));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(215, 1));
@@ -702,7 +714,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(216, 1));
@@ -713,7 +725,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 1) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(215, 1));
@@ -724,7 +736,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(217, 1));
@@ -735,7 +747,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(47, 2));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(218, 1));
@@ -746,7 +758,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (8));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(6, 20));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(217, 1));
@@ -757,7 +769,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (8));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(6, 20));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(218, 1));
@@ -768,7 +780,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (23));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 3));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(217, 1));
@@ -779,7 +791,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (23));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(0, 3));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(218 ,1));
@@ -790,7 +802,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (29));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,15));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(217, 1));
@@ -801,7 +813,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (29));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(7,15));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(218, 1));
@@ -812,7 +824,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(217, 1));
@@ -823,7 +835,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if ((this.zone.map.mapId == 1 || this.zone.map.mapId == 2 || this.zone.map.mapId == 3 || this.zone.map.mapId == 8 || this.zone.map.mapId == 9 || this.zone.map.mapId == 11 || this.zone.map.mapId == 15 || this.zone.map.mapId == 16 || this.zone.map.mapId == 17) && player.gender == 2) {
-            if(Util.isTrue(1, 500)){
+            if(Util.isTrue(1 * dropRateModifier, 500)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (12));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(14,1));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(218, 1));
@@ -834,7 +846,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
          if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Quanthanlinh = ItemService.gI().createNewItem((short) (556));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(22, Util.nextInt(55,65)));
                 Quanthanlinh.itemOptions.add(new Item.ItemOption(21, 15));
@@ -844,7 +856,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinh.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Quanthanlinhxd = ItemService.gI().createNewItem((short) (560));
                 Quanthanlinhxd.itemOptions.add(new Item.ItemOption(22, Util.nextInt(45,55)));
                 Quanthanlinhxd.itemOptions.add(new Item.ItemOption(21, 15));
@@ -854,7 +866,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinhxd.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Quanthanlinhnm = ItemService.gI().createNewItem((short) (558));
                 Quanthanlinhnm.itemOptions.add(new Item.ItemOption(22, Util.nextInt(50,60)));
                 Quanthanlinhnm.itemOptions.add(new Item.ItemOption(21, 15));
@@ -864,7 +876,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinhnm.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Aothanlinh = ItemService.gI().createNewItem((short) (555));
                 Aothanlinh.itemOptions.add(new Item.ItemOption(47, Util.nextInt(500,600)));
                 Aothanlinh.itemOptions.add(new Item.ItemOption(21, 15));
@@ -874,7 +886,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Aothanlinh.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Aothanlinhxd = ItemService.gI().createNewItem((short) (559));
                 Aothanlinhxd.itemOptions.add(new Item.ItemOption(47, Util.nextInt(600,700)));
                 Aothanlinhxd.itemOptions.add(new Item.ItemOption(21, 15));
@@ -884,7 +896,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Aothanlinhxd.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Aothanlinhnm = ItemService.gI().createNewItem((short) (557));
                 Aothanlinhnm.itemOptions.add(new Item.ItemOption(47, Util.nextInt(400,550)));
                 Aothanlinhnm.itemOptions.add(new Item.ItemOption(21, 15));
@@ -894,7 +906,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Aothanlinhnm.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Gangthanlinh = ItemService.gI().createNewItem((short) (562));
                 Gangthanlinh.itemOptions.add(new Item.ItemOption(0, Util.nextInt(6000,7000)));
                 Gangthanlinh.itemOptions.add(new Item.ItemOption(21, 15));
@@ -914,7 +926,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Gangthanlinhxd.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Gangthanlinhnm = ItemService.gI().createNewItem((short) (564));
                 Gangthanlinhnm.itemOptions.add(new Item.ItemOption(0, Util.nextInt(5500,6500)));
                 Gangthanlinhnm.itemOptions.add(new Item.ItemOption(21, 15));
@@ -924,7 +936,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Gangthanlinhnm.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Giaythanlinh = ItemService.gI().createNewItem((short) (563));
                 Giaythanlinh.itemOptions.add(new Item.ItemOption(23, Util.nextInt(50,60)));
                 Giaythanlinh.itemOptions.add(new Item.ItemOption(21, 15));
@@ -934,7 +946,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Giaythanlinh.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Giaythanlinhxd = ItemService.gI().createNewItem((short) (567));
                 Giaythanlinhxd.itemOptions.add(new Item.ItemOption(23, Util.nextInt(55,65)));
                 Giaythanlinhxd.itemOptions.add(new Item.ItemOption(21, 15));
@@ -944,7 +956,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Giaythanlinhxd.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 10)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 10)){
                 Item Giaythanlinhnm = ItemService.gI().createNewItem((short) (565));
                 Giaythanlinhnm.itemOptions.add(new Item.ItemOption(23, Util.nextInt(65,75)));
                 Giaythanlinhnm.itemOptions.add(new Item.ItemOption(21, 15));
@@ -954,7 +966,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Giaythanlinhnm.template.name);
                             }}
         if (this.zone.map.mapId >= 105 && this.zone.map.mapId <= 110) {
-            if(Util.isTrue(1, 1000) && Util.isTrue(1, 30)){
+            if(Util.isTrue(1 * dropRateModifier, 1000) && Util.isTrue(1, 30)){
                 Item Nhanthanlinh = ItemService.gI().createNewItem((short) (561));
                 Nhanthanlinh.itemOptions.add(new Item.ItemOption(14, Util.nextInt(13,16)));
                 Nhanthanlinh.itemOptions.add(new Item.ItemOption(21, 15));
@@ -964,105 +976,52 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Nhanthanlinh.template.name);
                             }}
         if (this.zone.map.mapId >= 202 && this.zone.map.mapId <= 203) {
-            if(Util.isTrue(10, 100)){
+            if(Util.isTrue(10 * dropRateModifier, 100)){
                 Item Quanthanlinhxd = ItemService.gI().createNewItem((short) (2152));
                 Quanthanlinhxd.itemOptions.add(new Item.ItemOption(30, 1));
                 InventoryServiceNew.gI().addItemBag(player, Quanthanlinhxd);
                 InventoryServiceNew.gI().sendItemBags(player);
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinhxd.template.name);
                             }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
+      if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 
+        && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
+    
+    int[] offsets = {-20, -10, 0, 10, 20}; // các vị trí lệch
+    for (int offset : offsets) {
+        if (Util.isTrue(100, 100)) {
+            ItemMap it = new ItemMap(
+                this.zone, 
+                457, 
+                1 * dropRateModifier, 
+                this.location.x + offset, 
+                this.zone.map.yPhysicInTop(this.location.x, this.location.y - 24), 
+                player.id
+            );
             Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level > 50 && player.clan.banDoKhoBau.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
+        }
+    }
+}
         
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
+       if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 
+        && player.clan.banDoKhoBau.level >= 100) {
+    
+    int[] offsets = {-40, -30, -20, -10, 0, 10, 20, 30, 40, 50};
+    
+    for (int offset : offsets) {
+        if (Util.isTrue(100, 100)) {
+            ItemMap it = new ItemMap(
+                this.zone, 
+                457, 
+                Util.nextInt(2) * dropRateModifier, 
+                this.location.x + offset, 
+                this.zone.map.yPhysicInTop(this.location.x, this.location.y - 24), 
+                player.id
+            );
             Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x -10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x+40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 457, 1 , this.location.x +50, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
+        }
+    }
+}
+
         if (this.zone.map.mapId >= 135 && this.zone.map.mapId <= 138 && player.clan.banDoKhoBau.level >= 108) {
             if(Util.isTrue(1, 200)){
             int[] idThienSus = new int[]{1048, 1051, 1054, 1057, 1060, 1049, 1052, 1055, 1058, 1061, 1050, 1053, 1056, 1059, 1062};
@@ -1093,202 +1052,45 @@ if (event != null && this.zone.map.mapId > 84) {
                }
                 Service.gI().dropItemMap(this.zone, itemMap);
          }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -50, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
+       if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 
+        && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
+    
+    // từ -50 đến +50, bước 10
+    for (int offset = -50; offset <= 50; offset += 10) {
+        if (Util.isTrue(100, 100)) {
+            ItemMap it = new ItemMap(
+                this.zone,
+                861,
+                100*  player.clan.khiGas.level,
+                this.location.x + offset,
+                this.zone.map.yPhysicInTop(this.location.x, this.location.y - 24),
+                player.id
+            );
             Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
+        }
+    }
+}      
+       if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 
+        && player.clan.khiGas.level >= 100) {
+    
+    // chạy từ -100 đến +100, bước 10
+    for (int offset = -100; offset <= 100; offset += 10) {
+        if (Util.isTrue(100, 100)) {
+            ItemMap it = new ItemMap(
+                this.zone,
+                861,
+                200* player.clan.khiGas.level,
+                this.location.x + offset,
+                this.zone.map.yPhysicInTop(this.location.x, this.location.y - 24),
+                player.id
+            );
             Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level > 50 && player.clan.khiGas.level < 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +50, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -100, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -90, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -80, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -70, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -60, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -50, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x -10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +10, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +20, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +30, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x+40, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +50, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +60, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +70, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +80, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +90, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
-        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-            if(Util.isTrue(100, 100)){
-                ItemMap it = new ItemMap(this.zone, 861, 10000 , this.location.x +100, this.zone.map.yPhysicInTop(this.location.x,
-                    this.location.y - 24), player.id);
-            Service.getInstance().dropItemMap(this.zone, it);
-                            }}
+        }
+    }
+}
+
         if (this.zone.map.mapId >= 85 && this.zone.map.mapId <= 91) {
-            if(Util.isTrue(1, 1000)){
+            if(Util.isTrue(1 * dropRateModifier, 1000)){
                 if(Util.isTrue(1, 50)){
                 int[] itemDoHKs = new int[]{2033,2034,2035,2036,2037,2038};
                 int randomDoHK = new Random().nextInt(itemDoHKs.length);
@@ -1298,7 +1100,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+DoHK.template.name);
                             }}}
         if (this.zone.map.mapId >= 85 && this.zone.map.mapId <= 91) {
-            if(Util.isTrue(1, 1000)){
+            if(Util.isTrue(1 * dropRateModifier, 1000)){
                 if(Util.isTrue(1, 30)){
                 int[] itemDaSKHs = new int[]{2039,2040,2041};
                 int randomDaSKH = new Random().nextInt(itemDaSKHs.length);
@@ -1308,7 +1110,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+DaSKH.template.name);
                             }}}
         if (this.zone.map.mapId >= 85 && this.zone.map.mapId <= 91) {
-            if(Util.isTrue(1, 1000)){
+            if(Util.isTrue(1 * dropRateModifier, 1000)){
                 if(Util.isTrue(1, 100)){
                 Item DaSKHV = ItemService.gI().createNewItem((short) (2042));
                 InventoryServiceNew.gI().addItemBag(player, DaSKHV);
@@ -1316,7 +1118,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+DaSKHV.template.name);
                             }}}
         if (this.zone.map.mapId >= 85 && this.zone.map.mapId <= 91) {
-            if(Util.isTrue(1, 1000)){
+            if(Util.isTrue(1 * dropRateModifier, 1000)){
                  if(Util.isTrue(1, 10)){
                 int[] itemNROVIPs = new int[]{2093,2092,2091};
                 int randomNROVIP = new Random().nextInt(itemNROVIPs.length);
@@ -1334,7 +1136,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().sendThongBao(player, "Bạn vừa nhận được "+Quanthanlinhxd.template.name);
                             }}
        if (this.zone.map.mapId >= 147 && this.zone.map.mapId <= 152 && player.clan.khiGas.level >= 100) {
-         if(Util.isTrue(1, 300)){
+         if(Util.isTrue(1 * dropRateModifier, 300)){
             int[] idThienSus = new int[]{1048, 1051, 1054, 1057, 1060, 1049, 1052, 1055, 1058, 1061, 1050, 1053, 1056, 1059, 1062};
             int randomidThienSu = new Random().nextInt(idThienSus.length);
             int idThienSu = idThienSus[randomidThienSu];
@@ -1364,7 +1166,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 Service.gI().dropItemMap(this.zone, itemMap);
          }}
         if (this.zone.map.mapId >= 204 && this.zone.map.mapId <= 210) {
-            if(Util.isTrue(10, 100)){
+            if(Util.isTrue(10 * dropRateModifier, 100)){
                 Item Quanthanlinhxd = ItemService.gI().createNewItem((short) (2044));
                 Quanthanlinhxd.itemOptions.add(new Item.ItemOption(30, 1));
                 InventoryServiceNew.gI().addItemBag(player, Quanthanlinhxd);
@@ -1377,7 +1179,7 @@ if (event != null && this.zone.map.mapId > 84) {
                 player.achievement.plusCount(6);
             }
         if (this.zone.map.mapId >= 212 && this.zone.map.mapId <= 215) {
-            if(Util.isTrue(10, 100)){
+            if(Util.isTrue(10 * dropRateModifier, 100)){
                 Item Quanthanlinhxd = ItemService.gI().createNewItem((short) (1318));
                 Quanthanlinhxd.itemOptions.add(new Item.ItemOption(30, 1));
                 InventoryServiceNew.gI().addItemBag(player, Quanthanlinhxd);

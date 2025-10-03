@@ -32,6 +32,7 @@ public class SetClothes {
     public byte radic;
     public byte broly;
     public byte setJr;
+    public byte setGohan;
 
     public byte setDHD;
     public byte setDHK;
@@ -154,6 +155,11 @@ public class SetClothes {
                         case 228:
                             isActSet = true;
                             sieuvip++;
+                            break;
+                        case 241:
+                        case 242:
+                            isActSet= true;
+                            setGohan++;
                             break;
                     }
 
@@ -300,6 +306,7 @@ public class SetClothes {
         this.setDTS = 0;
         this.setDTL = 0;
         this.setJr = 0;
+        this.setGohan = 0;
         this.godClothes = false;
     }
 

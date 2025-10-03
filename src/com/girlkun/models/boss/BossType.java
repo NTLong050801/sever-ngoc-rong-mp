@@ -161,7 +161,17 @@ public class BossType {
     public static final int BROLY1 = -3101;
     public static final int BROLY2 = -3102;
     public static final int BROLY3 = -3103;
+    public static final int khi1 = -3104;
+    public static final int khi1_2 = -31042;
+    public static final int khi1_3 = -31043;
+    public static final int khi2 = -3105;
+    public static final int khi2_2 = -31052;
+    public static final int khi2_3 = -31053;
+    public static final int khi3 = -3106;
+    public static final int khi3_2 = -31062;
+    public static final int khi3_3 = -31063;
     public static final int TestDame = -9999;
+    
     public static class XEN_CON_1 {
 
         public XEN_CON_1() {

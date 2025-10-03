@@ -1176,7 +1176,7 @@ public static final BossData sexyy = new BossData(
             REST_5_M //second rest
     );
     public static final BossData THOR_1 = new BossData(
-            "Thor Trắng", //name
+            "Thỏ Trắng", //name
             ConstPlayer.TRAI_DAT, //gender
             new short[]{885,886,887, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
             100000, //dame
@@ -1190,7 +1190,7 @@ public static final BossData sexyy = new BossData(
     );
 
     public static final BossData THOR_2 = new BossData(
-            "Thor Đen", //name
+            "Thỏ Đen", //name
             ConstPlayer.TRAI_DAT, //gender
             new short[]{882,883,884, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
             100000, //dame
@@ -3154,5 +3154,194 @@ public static final BossData sexyy = new BossData(
             }, //text chat 2
             new String[]{"|-1|Đi thả diều đi!!"}, //text chat 3
             REST_1_M //type appear
+    );
+    public static final BossData khi1 = new BossData(
+            "Khỉ Đen ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{192, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{10000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 1, 80000}, {Skill.TAI_TAO_NANG_LUONG,3,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi2 = new BossData(
+            "Khỉ Vàng ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{197, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{15000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 4, 80000}, {Skill.TAI_TAO_NANG_LUONG,5,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi3 = new BossData(
+            "Khỉ Bạc ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{198, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10000,5000000), //dame
+            new long[]{2000000000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 7, 80000}, {Skill.TAI_TAO_NANG_LUONG,7,60000}, {Skill.ANTOMIC,7,500} , {Skill.THAI_DUONG_HA_SAN,7,50000}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi1_2 = new BossData(
+            "Khỉ Đen ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{192, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{10000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 1, 80000}, {Skill.TAI_TAO_NANG_LUONG,3,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi2_2 = new BossData(
+            "Khỉ Vàng ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{197, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{15000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 4, 80000}, {Skill.TAI_TAO_NANG_LUONG,5,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi3_2 = new BossData(
+            "Khỉ Bạc ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{198, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10000,50000), //dame
+            new long[]{2000000000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 7, 80000}, {Skill.TAI_TAO_NANG_LUONG,7,60000}, {Skill.ANTOMIC,7,500} , {Skill.THAI_DUONG_HA_SAN,7,50000}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi1_3 = new BossData(
+            "Khỉ Đen ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{192, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{10000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 1, 80000}, {Skill.TAI_TAO_NANG_LUONG,3,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi2_3 = new BossData(
+            "Khỉ Vàng ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{197, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10,50), //dame
+            new long[]{15000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 4, 80000}, {Skill.TAI_TAO_NANG_LUONG,5,60000}, {Skill.ANTOMIC,7,500}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
+    );
+    public static final BossData khi3_3 = new BossData(
+            "Khỉ Bạc ", //name
+            ConstPlayer.XAYDA, //gender
+            new short[]{198, 193, 194, -1, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+            Util.nextInt(10000,500000), //dame
+            new long[]{2000000000}, //hp
+            new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,42,43,44}, //map join
+            new int[][]{{Skill.KHIEN_NANG_LUONG, 7, 80000}, {Skill.TAI_TAO_NANG_LUONG,7,60000}, {Skill.ANTOMIC,7,500} , {Skill.THAI_DUONG_HA_SAN,7,50000}}, //skill
+            new String[]{
+                    "|-1|Mấy con gà này!",
+                    "|-2|Trung thu không đi chơi với Ny à?"
+            }, //text chat 1
+            new String[]{"|-1|Quá gà",
+                    "|-1|Trung thu rồi, tắt máy mà đi chơi đi",
+                    "|-2|Đi chơi đây!!",
+                    "|-2|Haizaa, chờ gì ?",
+                    "|-1|Không có đồ xịn đâu!!"
+            }, //text chat 2
+            new String[]{"|-1|Hế hế!!"}, //text chat 3
+            REST_15_M //type appear
     );
 }

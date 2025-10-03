@@ -169,7 +169,16 @@ public class BossID {
     public static final int ThangBe1 = -3110;
     public static final int ThangBe2 = -3111;
     public static final int TestDame = -9999;
-    
+    //event trung thu
+    public static final int khi1 = -3104;
+    public static final int khi1_2 = -31042;
+    public static final int khi1_3 = -31043;
+    public static final int khi2 = -3105;
+    public static final int khi2_2 = -31052;
+    public static final int khi2_3 = -31053;
+    public static final int khi3 = -3106;
+    public static final int khi3_2 = -31062;
+    public static final int khi3_3 = -31063;
 
 
 

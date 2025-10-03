@@ -46,4 +46,37 @@ public Event(int id, String name, String description, String listItem,int Reward
 
     public int getNpcId() { return npcId; }
     public void setNpcId(int npcId) { this.npcId = npcId; }
+    //list sự kiện 
+    public static boolean isEvent_Noel = false;
+    public static boolean isEvent_Mabu = false;
+    public static boolean isEvent_NHS = false;
+    public static boolean isEvent_NgayHe = false;
+    public static boolean isEvent_TrungThu = true;
+    public static boolean isEvent_Halloween = false;
+    public static boolean isEvent_WorldCup2022 = false;
+    public static boolean isEvent_TetNguyenDan = false;
+    public static boolean isEvent_Girl = false;
+    public static boolean isEvent_HungVuong = false;
+    public static boolean isEvent_HE2023 = false;
+    public static boolean isEvent_DIET_SAU_BO_2023 = false;
+    public static boolean isEvent_VIP = false;
+    public static boolean isEvent_VULAN2023 = false;
+    public static boolean isNoEventActive() {
+    return !(
+        Event.isEvent_Noel ||
+        Event.isEvent_Mabu ||
+        Event.isEvent_NHS ||
+        Event.isEvent_NgayHe ||
+        Event.isEvent_TrungThu ||
+        Event.isEvent_Halloween ||
+        Event.isEvent_WorldCup2022 ||
+        Event.isEvent_TetNguyenDan ||
+        Event.isEvent_Girl ||
+        Event.isEvent_HungVuong ||
+        Event.isEvent_HE2023 ||
+        Event.isEvent_DIET_SAU_BO_2023 ||
+        Event.isEvent_VIP ||
+        Event.isEvent_VULAN2023
+    );
+}
 }
